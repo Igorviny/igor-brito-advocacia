@@ -42,6 +42,17 @@ export default function Artigos() {
       <main className="max-w-6xl mx-auto px-6 py-12">
         <h1 className="text-4xl font-bold mb-6">Artigos</h1>
 
+        <article className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transform hover:scale-[1.02] transition duration-300 mb-8 border-t-4 border-yellow-400">
+          <p className="text-sm font-semibold uppercase tracking-wider text-yellow-600 mb-3">Direito do Consumidor</p>
+          <h2 className="text-2xl font-semibold mb-4">Superendividamento em 2026: direitos do consumidor e como renegociar dívidas</h2>
+          <p className="text-gray-700 leading-relaxed mb-6">
+            Entenda quem é protegido pela Lei do Superendividamento, quais dívidas podem entrar no plano e como preservar o mínimo existencial.
+          </p>
+          <Link className="inline-flex rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-400 px-5 py-3 font-semibold text-gray-900 shadow-md hover:shadow-xl transition" href="/artigos/superendividamento-direitos-consumidor-2026">
+            Ler artigo completo
+          </Link>
+        </article>
+
         <article className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transform hover:scale-105 transition duration-300">
           <h2 className="text-2xl font-semibold mb-4">A Importância de Oficializar a Separação por Meio do Divórcio</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
