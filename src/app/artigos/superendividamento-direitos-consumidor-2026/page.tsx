@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Home as HomeIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const title = "Superendividamento em 2026: direitos do consumidor e como renegociar dívidas";
 const description = "Entenda quem pode usar a Lei do Superendividamento, quais dívidas entram, como funciona a repactuação e como preservar o mínimo existencial.";
@@ -17,23 +17,22 @@ const faq = [
 
 export default function Article() {
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
-      <nav className="sticky top-0 w-full z-50 shadow-md bg-gray-900 px-6 py-4 flex space-x-8 items-center">
-        <Link href="/" className="flex items-center space-x-2 px-3 py-1 rounded-lg text-gray-300 hover:text-yellow-400 transition"><HomeIcon className="w-5 h-5" /><span>Home</span></Link>
-        <Link href="/artigos" className="px-3 py-1 rounded-lg text-yellow-400 font-semibold shadow-md">Artigos</Link>
-      </nav>
-
-      <header className="bg-gradient-to-br from-gray-900 via-gray-800 to-yellow-700 text-white px-6 py-16">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-yellow-400 text-sm font-semibold uppercase tracking-widest mb-5">Direito do Consumidor</p>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">{title}</h1>
-          <p className="text-xl text-gray-200 max-w-3xl">Quando empréstimos, cartão e contas parceladas impedem o pagamento de moradia, alimentação, saúde e outras despesas essenciais, a Lei do Superendividamento pode permitir um tratamento global das dívidas.</p>
-          <p className="text-sm text-gray-300 mt-8">Atualizado em 1º de agosto de 2026 · 9 min de leitura</p>
-        </div>
+    <div className="articles-page">
+      <header className="site-header articles-header">
+        <Link className="brand" href="/"><span className="brand-mark">IB</span><span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span></Link>
+        <nav className="desktop-nav" aria-label="Navegação principal"><Link href="/">Início</Link><Link href="/artigos">Artigos</Link><Link href="/#contato">Contato</Link></nav>
+        <Link className="header-cta" href="/#contato">Fale conosco <ArrowRight size={16} /></Link>
       </header>
 
-      <main className="max-w-4xl mx-auto px-6 py-14">
-        <article className="bg-white rounded-2xl shadow-md p-7 md:p-12 text-gray-700 leading-relaxed text-lg">
+      <header className="articles-hero">
+        <div className="section-label light"><span>ARTIGO</span><i />DIREITO DO CONSUMIDOR</div>
+        <h1>{title}</h1>
+        <p>Quando empréstimos, cartão e contas parceladas comprometem moradia, alimentação e saúde, a Lei do Superendividamento pode permitir um tratamento global das dívidas.</p>
+        <p className="article-date">Atualizado em 1º de agosto de 2026 · 9 min de leitura</p>
+      </header>
+
+      <main className="legal-article">
+        <article>
           <p className="mb-5">A Lei nº 14.181/2021 incorporou ao Código de Defesa do Consumidor regras de prevenção e tratamento do superendividamento. O regime é destinado à pessoa física de boa-fé que perdeu a capacidade de pagar o conjunto de suas dívidas de consumo sem sacrificar o mínimo necessário para viver.</p>
           <p className="mb-5">O procedimento não é uma “falência da pessoa física” e não extingue dívidas automaticamente. Seu objetivo é organizar credores e contratos em uma negociação global, com um plano possível e compatível com a dignidade do consumidor.</p>
 
@@ -64,10 +63,10 @@ export default function Article() {
           <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-5">Quais documentos ajudam?</h2>
           <ul className="list-disc pl-6 space-y-3 mb-6"><li>Documentos pessoais e comprovante de residência.</li><li>Comprovantes de renda do núcleo familiar.</li><li>Planilha e comprovantes de despesas essenciais.</li><li>Contratos, faturas, extratos e demonstrativos das dívidas.</li><li>Informações sobre cobranças, negativações e processos existentes.</li></ul>
 
-          <section className="mt-12 rounded-2xl bg-gradient-to-br from-gray-900 via-gray-800 to-yellow-700 p-8 text-white">
+          <section className="mt-12 bg-[#101d2b] p-8 text-white">
             <h2 className="text-3xl font-bold mb-4">As dívidas comprometem suas despesas essenciais?</h2>
             <p className="text-gray-200 mb-6">Uma análise individual pode identificar quais contratos entram na Lei do Superendividamento e qual caminho é compatível com sua renda.</p>
-            <a className="inline-flex rounded-2xl bg-gradient-to-r from-yellow-500 to-yellow-400 px-6 py-4 font-semibold text-gray-900 shadow-md hover:shadow-xl transition" href="https://wa.me/5511982227149?text=Ol%C3%A1%2C%20gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20superendividamento." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
+            <a className="button button-gold" href="https://wa.me/5511982227149?text=Ol%C3%A1%2C%20gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20superendividamento." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <ArrowRight size={17} /></a>
           </section>
 
           <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-5">Perguntas frequentes</h2>
@@ -76,7 +75,7 @@ export default function Article() {
           <section className="mt-12 border-t border-gray-200 pt-8 text-sm"><h2 className="text-xl font-bold text-gray-900 mb-4">Fontes oficiais</h2><ul className="space-y-2"><li><a className="text-blue-700 underline" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm" target="_blank" rel="noopener noreferrer">Lei nº 14.181/2021 — Presidência da República</a></li><li><a className="text-blue-700 underline" href="https://atos.cnj.jus.br/atos/detalhar/4299" target="_blank" rel="noopener noreferrer">Recomendação CNJ nº 125/2021</a></li><li><a className="text-blue-700 underline" href="https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2025/23062025-Falta-de-contraproposta-em-audiencia-de-conciliacao-nao-gera-sancoes-ao-credor--decide-Quarta-Turma.aspx" target="_blank" rel="noopener noreferrer">STJ: falta de contraproposta não gera sanções ao credor</a></li></ul><p className="mt-5 text-gray-500">Conteúdo informativo, atualizado em 1º de agosto de 2026. Não substitui consulta jurídica individual.</p></section>
         </article>
       </main>
-      <footer className="py-6 bg-gray-900 text-gray-300 text-center"><p>© 2026 Igor Brito Advocacia. Todos os direitos reservados.</p></footer>
+      <footer className="site-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">IB</span><span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span></Link><p>© 2026 Igor Brito Advocacia. Todos os direitos reservados.</p><Link href="/artigos">Artigos</Link></footer>
     </div>
   );
 }
