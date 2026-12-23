@@ -21,10 +21,10 @@ function Header({home}: {home:boolean}) {
         </Link>
 
         <nav className="desktop-nav" aria-label="Navegação principal">
-          <a href="/#escritorio">O escritório</a>
-          <a href="/#atuacao">Atuação</a>
+          <Link href="/#escritorio">O escritório</Link>
+          <Link href="/#atuacao">Atuação</Link>
           <Link href="/artigos">Artigos</Link>
-          <a href="/#contato">Contato</a>
+          <Link href="/#contato">Contato</Link>
         </nav>
 
         <a className="header-cta" href="https://wa.me/5511982227149" target="_blank" rel="noreferrer">
@@ -35,10 +35,10 @@ function Header({home}: {home:boolean}) {
         </button>
         {menuOpen ? (
           <nav className="mobile-nav" aria-label="Navegação para celular">
-            <a href="/#escritorio" onClick={() => setMenuOpen(false)}>O escritório</a>
-            <a href="/#atuacao" onClick={() => setMenuOpen(false)}>Atuação</a>
+            <Link href="/#escritorio" onClick={() => setMenuOpen(false)}>O escritório</Link>
+            <Link href="/#atuacao" onClick={() => setMenuOpen(false)}>Atuação</Link>
             <Link href="/artigos" onClick={() => setMenuOpen(false)}>Artigos</Link>
-            <a href="/#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+            <Link href="/#contato" onClick={() => setMenuOpen(false)}>Contato</Link>
           </nav>
         ) : null}
       </header>);
