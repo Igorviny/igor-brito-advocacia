@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { ArrowRight } from "lucide-react";
 
 const title = "Superendividamento em 2026: direitos do consumidor e como renegociar dívidas";
 const description = "Entenda quem pode usar a Lei do Superendividamento, quais dívidas entram, como funciona a repactuação e como preservar o mínimo existencial.";
 
-export const metadata: Metadata = { title, description };
+export const metadata: Metadata = { title, description, alternates: {canonical: "/artigos/superendividamento-direitos-consumidor-2026"}, openGraph: {title, description, type: "article", images: ["/hero-office.png"]} };
 
 const faq = [
   ["O que caracteriza o superendividamento?", "É a impossibilidade manifesta de a pessoa natural, agindo de boa-fé, pagar suas dívidas de consumo vencidas e futuras sem comprometer o mínimo necessário à vida digna."],
@@ -18,11 +18,7 @@ const faq = [
 export default function Article() {
   return (
     <div className="articles-page">
-      <header className="site-header articles-header">
-        <Link className="brand" href="/"><span className="brand-mark">IB</span><span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span></Link>
-        <nav className="desktop-nav" aria-label="Navegação principal"><Link href="/">Início</Link><Link href="/artigos">Artigos</Link><Link href="/#contato">Contato</Link></nav>
-        <Link className="header-cta" href="/#contato">Fale conosco <ArrowRight size={16} /></Link>
-      </header>
+      
 
       <header className="articles-hero">
         <div className="section-label light"><span>ARTIGO</span><i />DIREITO DO CONSUMIDOR</div>
@@ -75,7 +71,7 @@ export default function Article() {
           <section className="mt-12 border-t border-gray-200 pt-8 text-sm"><h2 className="text-xl font-bold text-gray-900 mb-4">Fontes oficiais</h2><ul className="space-y-2"><li><a className="text-blue-700 underline" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm" target="_blank" rel="noopener noreferrer">Lei nº 14.181/2021 — Presidência da República</a></li><li><a className="text-blue-700 underline" href="https://atos.cnj.jus.br/atos/detalhar/4299" target="_blank" rel="noopener noreferrer">Recomendação CNJ nº 125/2021</a></li><li><a className="text-blue-700 underline" href="https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2025/23062025-Falta-de-contraproposta-em-audiencia-de-conciliacao-nao-gera-sancoes-ao-credor--decide-Quarta-Turma.aspx" target="_blank" rel="noopener noreferrer">STJ: falta de contraproposta não gera sanções ao credor</a></li></ul><p className="mt-5 text-gray-500">Conteúdo informativo, atualizado em 1º de agosto de 2026. Não substitui consulta jurídica individual.</p></section>
         </article>
       </main>
-      <footer className="site-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">IB</span><span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span></Link><p>© 2026 Igor Brito Advocacia. Todos os direitos reservados.</p><Link href="/artigos">Artigos</Link></footer>
+      
     </div>
   );
 }
