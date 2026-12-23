@@ -1,22 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+export const metadata = { title: "Artigos de Direito Civil", description: "Leituras sobre dívidas de consumo, divórcio e partilha de bens.", alternates: { canonical: "/artigos" } };
+
 export default function Artigos() {
   return (
     <div className="articles-page">
-      <header className="site-header articles-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">IB</span>
-          <span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span>
-        </Link>
-        <nav className="desktop-nav" aria-label="Navegação principal">
-          <Link href="/#escritorio">O escritório</Link>
-          <Link href="/#atuacao">Atuação</Link>
-          <Link href="/artigos">Artigos</Link>
-          <Link href="/#contato">Contato</Link>
-        </nav>
-        <Link className="header-cta" href="/#contato">Fale conosco <ArrowRight size={16} /></Link>
-      </header>
+      
 
       <section className="articles-hero">
         <div className="section-label light"><span>ARTIGOS</span><i />CONHECIMENTO JURÍDICO</div>
@@ -34,16 +24,13 @@ export default function Artigos() {
 
         <article className="article-card">
           <span className="article-tag">Família e Sucessões</span>
-          <h2>A importância de oficializar a separação por meio do divórcio</h2>
-          <p>A formalização do divórcio garante segurança patrimonial, organiza direitos e deveres e permite que cada pessoa reconstrua sua vida com clareza jurídica.</p>
+          <h2>É preciso dividir os bens antes do divórcio?</h2>
+          <p>Entenda o que muda com a formalização do divórcio e quais questões podem ficar para a partilha, inclusive quando há imóvel financiado.</p>
+          <Link className="button button-dark" href="/divorcio-e-partilha">Ler artigo completo <ArrowRight size={17} /></Link>
         </article>
       </main>
 
-      <footer className="site-footer">
-        <Link className="brand footer-brand" href="/"><span className="brand-mark">IB</span><span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span></Link>
-        <p>© 2026 Igor Brito Advocacia. Todos os direitos reservados.</p>
-        <Link href="/">Início</Link>
-      </footer>
+      
     </div>
   );
 }
