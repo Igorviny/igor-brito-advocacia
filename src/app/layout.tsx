@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Navigation, { Footer } from "./navigation";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Igor Brito Advocacia",
-  description: "Advocacia especializada em Direito Civil, contratos, responsabilidade civil, família e sucessões.",
+  metadataBase: new URL("https://igor-brito-advocacia.vercel.app"),
+  title: { default: "Igor Brito Advocacia | Direito Civil em São Paulo", template: "%s | Igor Brito Advocacia" },
+  description: "Igor Vinícius de Brito Santos, OAB/SP 496.791. Advocacia em contratos, responsabilidade civil, família e sucessões em São Paulo e em todo o Brasil.",
+  authors: [{ name: "Igor Vinícius de Brito Santos" }],
+  openGraph: { locale: "pt_BR", siteName: "Igor Brito Advocacia", type: "website", images: ["/hero-office.png"] },
+  robots: process.env.VERCEL_ENV === "preview" ? {index:false, follow:false} : undefined
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="pt-BR"><body><Navigation />{children}<Footer /></body></html>;
 }

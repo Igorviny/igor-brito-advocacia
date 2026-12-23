@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+
 import {
   ArrowRight,
   CircleCheck,
   FilePenLine,
   Landmark,
   Mail,
-  Menu,
   MessageCircle,
   Scale,
   ShieldCheck,
@@ -20,59 +19,32 @@ const practiceAreas = [
   {
     icon: FilePenLine,
     title: "Direito Contratual",
+    href: "/direito-contratual",
     description:
       "Elaboração, análise e revisão de contratos com foco em segurança, clareza e prevenção de conflitos.",
   },
   {
     icon: Landmark,
     title: "Responsabilidade Civil",
+    href: "/responsabilidade-civil",
     description:
       "Atuação estratégica em indenizações por danos materiais e morais, na defesa e na reparação de direitos.",
   },
   {
     icon: Users,
     title: "Família e Sucessões",
+    href: "/familia-e-sucessoes",
     description:
       "Orientação cuidadosa em divórcios, guarda, pensão, inventários e planejamento sucessório.",
   },
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
+
 
   return (
     <main>
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="Igor Brito Advocacia — início">
-          <span className="brand-mark">IB</span>
-          <span className="brand-copy">
-            <strong>IGOR BRITO</strong>
-            <small>ADVOCACIA</small>
-          </span>
-        </Link>
 
-        <nav className="desktop-nav" aria-label="Navegação principal">
-          <a href="#escritorio">O escritório</a>
-          <a href="#atuacao">Atuação</a>
-          <Link href="/artigos">Artigos</Link>
-          <a href="#contato">Contato</a>
-        </nav>
-
-        <a className="header-cta" href="https://wa.me/5511982227149" target="_blank" rel="noreferrer">
-          Fale conosco <ArrowRight size={16} />
-        </a>
-        <button className="mobile-menu" type="button" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-          <Menu />
-        </button>
-        {menuOpen ? (
-          <nav className="mobile-nav" aria-label="Navegação para celular">
-            <a href="#escritorio" onClick={() => setMenuOpen(false)}>O escritório</a>
-            <a href="#atuacao" onClick={() => setMenuOpen(false)}>Atuação</a>
-            <Link href="/artigos">Artigos</Link>
-            <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
-          </nav>
-        ) : null}
-      </header>
 
       <section className="hero">
         <div className="hero-grain" />
@@ -82,18 +54,14 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <p className="eyebrow">ADVOCACIA CIVIL ESTRATÉGICA</p>
-          <h1>
-            Direito com estratégia.
-            <br />
-            Relações com <em>confiança.</em>
-          </h1>
+          <p className="eyebrow">IGOR BRITO · OAB/SP 496.791</p>
+          <h1>Advocacia civil para<br /> decisões <em>importantes.</em></h1>
           <p className="hero-description">
-            Atuação jurídica próxima, clara e responsável para proteger seus direitos e construir soluções seguras.
+            Assessoria jurídica em contratos, responsabilidade civil, família e sucessões, com atendimento em São Paulo e em todo o Brasil.
           </p>
           <div className="hero-actions">
             <a className="button button-gold" href="#contato">
-              Agende uma conversa <ArrowRight size={18} />
+              Entre em contato <ArrowRight size={18} />
             </a>
             <a className="text-link" href="#atuacao">
               Conheça nossa atuação
@@ -106,7 +74,7 @@ export default function Home() {
           <i />
           <span>ESTRATÉGIA</span>
         </div>
-        <p className="hero-note">Atendimento personalizado · São Paulo e todo o Brasil</p>
+        <p className="hero-note">Direito Civil · São Paulo</p>
       </section>
 
       <section className="intro" id="escritorio">
@@ -116,9 +84,9 @@ export default function Home() {
           O ESCRITÓRIO
         </div>
         <div className="intro-copy">
-          <h2>Rigor técnico com uma abordagem verdadeiramente humana.</h2>
+          <h2>Quem acompanha seu caso</h2>
           <p>
-            O Igor Brito Advocacia oferece assessoria jurídica personalizada em Direito Civil. Cada caso é conduzido com atenção aos detalhes, comunicação transparente e estratégia compatível com os objetivos do cliente.
+            Sou Igor Brito, advogado em São Paulo. Na primeira conversa, procuro entender o que aconteceu, quais prazos estão em curso e o que você precisa decidir. A partir daí, explico as alternativas, os riscos e os documentos necessários para cada etapa.
           </p>
           <div className="principles">
             <span><ShieldCheck /> Segurança jurídica</span>
@@ -127,9 +95,9 @@ export default function Home() {
           </div>
         </div>
         <aside className="intro-card">
-          <span className="quote-mark">“</span>
-          <blockquote>Uma advocacia sólida começa pela escuta e se fortalece com estratégia.</blockquote>
-          <p>IGOR BRITO · ADVOGADO</p>
+          <p>ADVOGADO</p>
+          <strong>Igor Vinícius de Brito Santos</strong>
+          <p>OAB/SP 496.791</p>
         </aside>
       </section>
 
@@ -140,7 +108,7 @@ export default function Home() {
             <i />
             ÁREAS DE ATUAÇÃO
           </div>
-          <h2>Soluções jurídicas para momentos que exigem segurança.</h2>
+          <h2>Como posso ajudar?</h2>
         </div>
         <div className="practice-grid">
           {practiceAreas.map((area, index) => {
@@ -158,7 +126,7 @@ export default function Home() {
                 <Icon size={30} />
                 <h3>{area.title}</h3>
                 <p>{area.description}</p>
-                <a href="#contato" aria-label={`Conversar sobre ${area.title}`}><ArrowRight /></a>
+                <Link href={area.href} aria-label={`Saiba mais sobre ${area.title}`}>Conheça a área <ArrowRight size={18} /></Link>
               </motion.article>
             );
           })}
@@ -179,9 +147,9 @@ export default function Home() {
               <MessageCircle />
               <span><small>WHATSAPP</small>+55 11 98222-7149</span>
             </a>
-            <a href="mailto:ivbsantos@outlook.com">
+            <a href="mailto:igorvbrito.adv@gmail.com">
               <Mail />
-              <span><small>E-MAIL</small>ivbsantos@outlook.com</span>
+              <span><small>E-MAIL</small>igorvbrito.adv@gmail.com</span>
             </a>
           </div>
         </div>
@@ -202,20 +170,14 @@ export default function Home() {
             Como podemos ajudar?
             <textarea name="mensagem" placeholder="Escreva uma breve mensagem" rows={4} required />
           </label>
+          <p className="privacy-note">Informe apenas o assunto, sem incluir documentos ou dados sensíveis. A mensagem será encaminhada pelo Formspree. <Link href="/privacidade">Aviso de privacidade</Link></p>
           <button className="button button-dark" type="submit">
             Enviar mensagem <ArrowRight size={18} />
           </button>
         </form>
       </section>
 
-      <footer className="site-footer">
-        <Link className="brand footer-brand" href="/">
-          <span className="brand-mark">IB</span>
-          <span className="brand-copy"><strong>IGOR BRITO</strong><small>ADVOCACIA</small></span>
-        </Link>
-        <p>© {new Date().getFullYear()} Igor Brito Advocacia. Todos os direitos reservados.</p>
-        <Link href="/artigos">Artigos</Link>
-      </footer>
+
     </main>
   );
 }
